@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacaciones en Jurerê · 24/12 → 07/01</title>
+  <meta name="description" content="Cronograma de las vacaciones en Jurerê: insights, días y semanas en carrusel, mapa con actividades marcadas y disponibles, preparativos y reservas.">
+  <meta name="theme-color" content="#14402C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/estilos.css?v=13">
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="encabezado">
+  <div class="marca">
+    <b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg> Vacaciones en Jurerê</b>
+    <span>24/12/2026 → 07/01/2027 · Jurerê, Florianópolis</span>
+  </div>
+  <nav class="nav" aria-label="Secciones" role="tablist">
+    <button class="nav-btn activo" data-vista="inicio" role="tab" aria-controls="vista-inicio" aria-selected="true" onclick="cambiarVista('inicio')">Inicio</button>
+    <button class="nav-btn" data-vista="cronograma" role="tab" aria-controls="vista-cronograma" aria-selected="false" onclick="cambiarVista('cronograma')">Cronograma</button>
+    <button class="nav-btn" data-vista="mapa" role="tab" aria-controls="vista-mapa" aria-selected="false" onclick="cambiarVista('mapa')">Mapa</button>
+    <button class="nav-btn" data-vista="comidas" role="tab" aria-controls="vista-comidas" aria-selected="false" onclick="cambiarVista('comidas')">Comidas</button>
+    <button class="nav-btn" data-vista="preparativos" role="tab" aria-controls="vista-preparativos" aria-selected="false" onclick="cambiarVista('preparativos')">Preparativos</button>
+    <button class="nav-btn" data-vista="avisos" role="tab" aria-controls="vista-avisos" aria-selected="false" onclick="cambiarVista('avisos')">Avisos y reservas</button>
+    <button class="nav-btn" data-vista="paquete" role="tab" aria-controls="vista-paquete" aria-selected="false" onclick="cambiarVista('paquete')">Paquete</button>
+    <button class="nav-btn" data-vista="emergencia" role="tab" aria-controls="vista-emergencia" aria-selected="false" onclick="cambiarVista('emergencia')">Emergencia</button>
+    <button class="nav-btn" data-vista="huespedes" role="tab" aria-controls="vista-huespedes" aria-selected="false" onclick="cambiarVista('huespedes')">Huéspedes</button>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ INICIO ============ -->
+  <section id="vista-inicio" class="vista">
+    <div class="aurora-band" aria-hidden="true"></div>
+    <div class="portada portada-collage">
+      <figure>
+        <img src="img/florianopolis-collage-modern.jpg" alt="Collage de Florianópolis: Puente Hercílio Luz, Lagoa da Conceição, Canajurê, Jurerê, Ilha do Campeche, Praia Mole y Santo Antônio de Lisboa" width="1500" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+
+    <div class="titular">
+      <h1>Vacaciones en Jurerê</h1>
+
+    </div>
+
+    <h2 class="sub-titulo">Datos clave del cronograma</h2>
+    <div class="insights" id="insights"></div>
+
+    <h2 class="sub-titulo">Explora el plan</h2>
+    <div class="accesos-rapidos">
+      <button class="acceso-rapido" onclick="cambiarVista('cronograma')"><span class="ar-icono" data-icono="calendario"></span><b>Cronograma</b><span>Días y semanas</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('mapa')"><span class="ar-icono" data-icono="mapa"></span><b>Mapa</b><span>Actividades y rutas</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('comidas')"><span class="ar-icono" data-icono="comidas"></span><b>Comidas</b><span>Menús y compras</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('preparativos')"><span class="ar-icono" data-icono="checklist"></span><b>Preparativos</b><span>Checklist por día</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('avisos')"><span class="ar-icono" data-icono="avisos"></span><b>Avisos</b><span>Reservas y enlaces</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('paquete')"><span class="ar-icono" data-icono="paquete"></span><b>Paquete</b><span>Detalles del viaje</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('emergencia')"><span class="ar-icono" data-icono="emergencia"></span><b>Emergencia</b><span>Números y cómo llegar</span></button>
+      <button class="acceso-rapido" onclick="cambiarVista('huespedes')"><span class="ar-icono" data-icono="huespedes"></span><b>Huéspedes</b><span>Datos para tickets</span></button>
+    </div>
+  </section>
+
+
+
+  <!-- ============ CRONOGRAMA ============ -->
+  <section id="vista-cronograma" class="vista oculta" role="tabpanel">
+    <h2 class="sub-titulo">Cronograma de las vacaciones</h2>
+    <p class="ayuda">Elige un día o una semana en los carruseles para ver su contenido en el marco de abajo.</p>
+
+    <h3 class="sub-carrusel">Días y semanas</h3>
+    <div id="grupo-cronograma"></div>
+
+    <div id="frame-cronograma" class="frame"></div>
+  </section>
+
+
+  <!-- ============ COMIDAS ============ -->
+  <section id="vista-comidas" class="vista oculta" role="tabpanel">
+    <h2 class="sub-titulo">Comidas</h2>
+    <p class="ayuda">Elige una semana en el carrusel para ver su <b>calendario de comidas</b> y su <b>lista de compras</b>. Las casillas de la compra se guardan en este dispositivo.</p>
+
+    <div id="grupo-comidas"></div>
+
+    <h3 class="sub-carrusel" id="titulo-calendario">Calendario semanal</h3>
+    <div id="calendario-comidas" class="tabla-envoltura"></div>
+
+    <div class="titulo-con-boton">
+      <h3 class="sub-carrusel" id="titulo-compras">Lista de compras de la semana</h3>
+      <button class="btn mini no-imprimir" onclick="imprimirCompras()">🖨️ Imprimir lista</button>
+    </div>
+    <div id="compras-semana"></div>
+
+    <div class="panel regla-oro" id="regla-oro"></div>
+  </section>
+
+
+
+  <!-- ============ HUÉSPEDES ============ -->
+  <section id="vista-huespedes" class="vista oculta" role="tabpanel">
+    <h2 class="sub-titulo">Detalles de los huéspedes</h2>
+    <p class="ayuda">Datos que suelen pedir al comprar tickets (barco pirata, parques, excursiones). Se guardan automáticamente en este dispositivo; nadie más los ve.</p>
+    <div class="acciones">
+      <button class="btn" onclick="imprimirHuespedes()">🖨️ Imprimir resumen para tickets</button>
+    </div>
+    <div id="lista-huespedes"></div>
+  </section>
+
+
+  <!-- ============ PAQUETE ============ -->
+  <section id="vista-paquete" class="vista oculta" role="tabpanel">
+    <h2 class="sub-titulo">Detalles del paquete</h2>
+    <p class="ayuda">Toda la información del viaje: fechas, comensales, alojamiento, compras y la regla de oro de la cocina (al final de Comidas).</p>
+
+    <div class="panel">
+      <h3>Datos del plan</h3>
+      <table class="tabla-paquete" id="tabla-paquete"></table>
+    </div>
+
+    <h3 class="sub-carrusel">Alojamiento</h3>
+    <div id="alojamiento-paquete"></div>
+  </section>
+
+  <!-- ============ EMERGENCIA ============ -->
+  <section id="vista-emergencia" class="vista oculta" role="tabpanel">
+    <h2 class="sub-titulo">Contactos de emergencia</h2>
+    <p class="ayuda">Números de Brasil, cómo llamar desde teléfonos del exterior y cómo llegar a cada servicio desde la casa en Jurerê.</p>
+
+    <h3 class="sub-carrusel">Tu alojamiento</h3>
+    <div id="alojamiento-emergencia"></div>
+
+    <h3 class="sub-carrusel">Marca directo en Brasil</h3>
+    <div class="dial-grid" id="em-numeros"></div>
+
+    <h3 class="sub-carrusel">Cómo llamar desde números del exterior</h3>
+    <div class="panel" id="em-exterior"></div>
+
+    <h3 class="sub-carrusel">Salud y emergencias médicas</h3>
+    <div class="contactos" id="em-salud"></div>
+
+    <h3 class="sub-carrusel">Autoridades policiales</h3>
+    <div class="contactos" id="em-policia"></div>
+
+    <h3 class="sub-carrusel">Otros contactos útiles</h3>
+    <div class="contactos" id="em-utiles"></div>
+  </section>
+
+  <!-- ============ MAPA ============ -->
+  <section id="vista-mapa" class="vista oculta">
+    <h2 class="sub-titulo">Mapa de actividades</h2>
+    <p class="ayuda">Elige un día o una semana y el mapa se actualiza con ese recorrido. Toca cualquier actividad para ver <b>cómo llegar</b> y <b>dónde comprar o reservar</b>.</p>
+
+    <div id="grupo-mapa"></div>
+
+    <div class="filtros" role="group" aria-label="Filtrar actividades">
+      <button class="chip activo" data-filtro="todas" onclick="filtrarActividades('todas')">🗺️ Todas</button>
+      <button class="chip" data-filtro="marcadas" onclick="filtrarActividades('marcadas')">✓ En el cronograma</button>
+      <button class="chip" data-filtro="disponibles" onclick="filtrarActividades('disponibles')">○ Disponibles</button>
+      <button class="chip limpiar" onclick="limpiarSeleccion()">✕ Limpiar selección</button>
+    </div>
+
+    <div class="mapa-cuadro">
+      <div class="mapa" id="mapa-general"></div>
+      <div class="leyenda">
+        <span><i style="background:#B3271E"></i> ✓ marcada en el cronograma</span>
+        <span><i style="background:#fff;border:2px dashed #1E5B3F"></i> ○ disponible en la zona</span>
+        <span><i style="background:#C8992F"></i> 📅 fecha</span>
+      </div>
+    </div>
+
+    <div id="panel-actividad" class="frame"></div>
+    <div id="panel-ruta"></div>
+    <div id="lista-actividades" class="lista-actividades"></div>
+  </section>
+
+  <!-- ============ PREPARATIVOS ============ -->
+  <section id="vista-preparativos" class="vista oculta">
+    <h2 class="sub-titulo">Preparativos</h2>
+    <p class="ayuda">Elige un día para ver lo que hay que dejar listo la noche anterior, o una semana para su resumen completo. Las casillas se guardan en este dispositivo.</p>
+    <div id="grupo-prep"></div>
+    <div id="frame-prep" class="frame"></div>
+  </section>
+
+  <!-- ============ AVISOS ============ -->
+  <section id="vista-avisos" class="vista oculta">
+    <h2 class="sub-titulo">Reservas y compra de entradas</h2>
+    <p class="ayuda">Enlaces directos a los sitios oficiales para reservar o comprar.</p>
+    <div id="cont-reservas"></div>
+
+    <h2 class="sub-titulo">Avisos importantes</h2>
+    <div id="cont-avisos"></div>
+  </section>
+
+</main>
+
+<div id="impresion" class="seccion"></div>
+
+<footer class="pie">
+  <b>Buen verano 🌴</b>
+  Jurerê, Florianópolis · 24/12/2026 al 07/01/2027 · 5 adultos + 4 niños
+  <br>Collage: siete fotografías de Florianópolis — Wikimedia Commons (CC BY / CC BY-SA).
+  <br>Las casillas de preparativos se guardan solas en cada dispositivo.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/datos.js?v=13"></script>
+<script src="js/mapas.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
+<script src="js/secret.js"></script>
+<script src="js/unlock.js"></script>
+</body>
+</html>
